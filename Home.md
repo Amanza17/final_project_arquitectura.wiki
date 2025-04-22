@@ -15,6 +15,12 @@ Bienvenido a la wiki del proyecto **[Nombre del Proyecto]**, un sistema basado e
 
 Este proyecto tiene como objetivo construir un sistema autónomo que integre:
 
+## Ideas de desarrollo:
+
+> Perdemos la mitad de los mensajes en la comunicación, enviamos una petición x veces con un ID, si ya esta registrada se ignora, si no se ha registrado se realiza.
+
+
+
 - Navegación autónoma usando los stacks de **ROS 2 Navigation**.
 - Detección de objetos en tiempo real con **YOLO**.
 - Integración modular de sensores y actuadores.
