@@ -15,6 +15,16 @@ Bienvenido a la wiki del proyecto **[Nombre del Proyecto]**, un sistema basado e
 
 Este proyecto tiene como objetivo construir un sistema autónomo que integre:
 
+
+---
+
+## Integrations
+
+Using elp stereo cam driver from https://github.com/HeikoE/elp_stereo_camera.git
+
+Using elp stereo cam point cloud from: 
+
+
 ## Ideas de desarrollo:
 
 > Perdemos la mitad de los mensajes en la comunicación, enviamos una petición x veces con un ID, si ya esta registrada se ignora, si no se ha registrado se realiza.
