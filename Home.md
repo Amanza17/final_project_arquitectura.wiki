@@ -4,7 +4,7 @@ Final project for the subject 'Arquitectura Software para Robots', URJC.
 
 ## Group members:
 
-- Adrián Manzanares Romera: [amanza17](https://github.com/amanza17)
+- Adrián Manzanares Romera: [Amanza17](https://github.com/amanza17)
 - Carlos García Escolano: [CarlosDrag0n](https://github.com/CarlosDrag0n)
 - Nerea Chamorro Sierra: [nereacsierra](https://github.com/nereacsierra)
 - Claudia Élez Mencía: [celezm](https://github.com/celezm)
