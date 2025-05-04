@@ -1,65 +1,65 @@
-# Visión Artificial con Cámara Estéreo ELP y Detección 3D
+# Computer Vision with ELP Stereo Camera and 3D Detection
 
-Este sistema de visión artificial está desarrollado sobre **ROS 2** y tiene como objetivo detectar personas y estimar su distancia en el entorno utilizando una cámara estéreo ELP.
+This computer vision system is built on **ROS 2** and aims to detect people and estimate their distance using an ELP stereo camera.
 
-## 📷 Drivers de la Cámara ELP
+## 📷 ELP Camera Drivers
 
-Se han adaptado drivers existentes de otro desarrollador que permiten capturar imágenes desde la cámara estéreo ELP. A partir de esa base, se ha añadido funcionalidad para:
+Existing drivers from another developer were adapted to capture images from the ELP stereo camera. Based on that, additional functionality was implemented to:
 
-- Publicar imágenes rectificadas desde ambos sensores.
-- Generar una **nube de puntos 3D (PointCloud2)** utilizando `OpenCV` y `StereoSGBM`.
+- Publish rectified images from both sensors.
+- Generate a **3D point cloud (PointCloud2)** using `OpenCV` and `StereoSGBM`.
 
-El topic generado por este nodo es:
+The topic published by this node is:
 
 - `/stereo/point_cloud_color`
 
-## 🧠 Detección de Personas (YOLO)
+## 🧠 Person Detection (YOLO)
 
-Se lanza un nodo que ejecuta **YOLO** para la detección de personas en la imagen:
+A node runs **YOLO** to detect people in the image:
 
-- La salida de YOLO es un punto 2D en la imagen correspondiente al centroide de la persona detectada.
-- Este punto 2D se publica en el topic:
+- YOLO's output is a 2D point representing the centroid of the detected person.
+- This 2D point is published to the topic:
 
 - `/person_detection_2d`
 
-## 🔁 Proyección 2D → 3D
+## 🔁 2D → 3D Projection
 
-Otro nodo recibe las detecciones 2D y consulta la nube de puntos para extraer la coordenada 3D correspondiente:
+Another node receives the 2D detections and queries the point cloud to extract the corresponding 3D coordinates:
 
-- Usa la nube de puntos `/stereo/point_cloud_color`.
-- Busca la coordenada 3D del píxel detectado por YOLO.
-- Publica la posición estimada en 3D de la persona en el topic:
+- Uses the point cloud from `/stereo/point_cloud_color`.
+- Finds the 3D coordinate of the pixel detected by YOLO.
+- Publishes the estimated 3D position of the person to the topic:
 
 - `/detection3d`
 
-## 🌳 Integración con Behavior Tree
+## 🌳 Integration with Behavior Tree
 
-Se dispone de un nodo de tipo **Behavior Tree** que se suscribe a `/detection3d` y permite comportamientos condicionados por la distancia:
+A **Behavior Tree** node subscribes to `/detection3d` and enables conditional behaviors based on distance:
 
-- Cuando la distancia a la persona es **menor a un umbral configurado**, el nodo retorna `SUCCESS`.
-- Si la persona está fuera del rango deseado, retorna `FAILURE`.
+- If the distance to the person is **below a configured threshold**, the node returns `SUCCESS`.
+- If the person is outside the desired range, it returns `FAILURE`.
 
-Esto permite integrar la percepción visual con la toma de decisiones del robot de manera modular.
+This allows modular integration of visual perception with the robot's decision-making system.
 
-## ⚙️ Requisitos
+## ⚙️ Requirements
 
-- ROS 2 Humble o superior
-- OpenCV (con soporte para imágenes estéreo)
-- YOLOv5 o similar (integrado como nodo ROS)
-- `pcl_ros` para el manejo de nubes de puntos
-- `behavior_tree_ros` o `py_trees` para integración con Behavior Trees
+- ROS 2 Humble or later
+- OpenCV (with stereo image support)
+- YOLOv5 or similar (integrated as a ROS node)
+- `pcl_ros` for point cloud handling
+- `behavior_tree_ros` or `py_trees` for Behavior Tree integration
 
-## 📁 Estructura de los Nodos
+## 📁 Node Structure
 
 ```plaintext
 elp_stereo_driver/
-  └── stereo_camera_node           # Publica imágenes y point cloud
+  └── stereo_camera_node           # Publishes images and point cloud
 
 yolo_detector/
-  └── yolo_node                    # Publica detecciones 2D
+  └── yolo_node                    # Publishes 2D detections
 
 projection_node/
-  └── detection_2d_to_3d           # Publica detección 3D
+  └── detection_2d_to_3d           # Publishes 3D detection
 
 bt_nodes/
-  └── proximity_check_node         # Nodo Behavior Tree que actúa según la distancia
+  └── proximity_check_node         # Behavior Tree node that acts based on distance
