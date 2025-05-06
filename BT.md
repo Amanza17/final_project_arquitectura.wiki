@@ -1,4 +1,4 @@
-#🌲 Behavior Tree – MainTree
+# 🌲 Behavior Tree – MainTree
 
 This page describes the structure and logic of the behavior tree used in the project (main pc with the camera).
 
