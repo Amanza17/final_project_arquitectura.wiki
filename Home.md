@@ -18,7 +18,11 @@ We want to integrate communications between two different computers. The first o
 ## Integrations and packages used:
 
 - Using elp stereo cam driver from https://github.com/HeikoE/elp_stereo_camera.git
-- Using elp stereo cam point cloud from: 
+- Using elp stereo cam point cloud from https://github.com/Amanza17/elp_stereocam_3d_ros2ç
+- Using package bt_nodes_hri from
+- Using nav2 server from
+- Using yolo from
+- Other dependecies in Thirdparty folder.
 
 ## Structure of the project
 
