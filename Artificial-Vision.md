@@ -10,9 +10,9 @@ Heiko drivers mainly generate two rectified images and fulfills camera info mess
 
 Adapting that, @Amanza17 's drivers are capable of generating a point cloud published in /point_cloud_color and generates a TF to help debugging in rviz. Here we link the repositories form both drivers:
 
--Heiko [](https://github.com/HeikoE/elp_stereo_camera.git)
+-Heiko https://github.com/HeikoE/elp_stereo_camera.git
 
--Amanza17 [](https://github.com/Amanza17/elp_stereocam_3d_ros2)
+-Amanza17 https://github.com/Amanza17/elp_stereocam_3d_ros2
 
 
 ## Person Detection (YOLO)
