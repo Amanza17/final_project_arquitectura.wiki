@@ -53,4 +53,4 @@ Starts a dialog with the person to specify the destination and send it to the ot
 
 ## Summary
 
-This tree waits for the robot (to be availabe), checks for a person near 1 meter, and then asks for a destination and send it to the Robot.
+This tree waits for the robot (to be available), checks for a person near 1 meter, and then asks for a destination and send it to the Robot and it waits till the robot arrives back to base
