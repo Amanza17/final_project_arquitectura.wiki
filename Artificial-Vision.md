@@ -28,7 +28,7 @@ We launch yolo in order to detect people in the image. Using one of the lenses w
 
 Another node receives the 2D detections and queries the point cloud to extract the corresponding 3D coordinates:
 
-- Uses the point cloud from `/point_cloud_color`.
+- Uses the point cloud from `/stereo/point_cloud_color`.
 - Finds the 3D coordinate of the pixel detected by YOLO.
 - Publishes the estimated 3D position of the person to the topic:
 
