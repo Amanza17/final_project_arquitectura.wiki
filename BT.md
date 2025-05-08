@@ -49,6 +49,7 @@ Starts a dialog with the person to specify the destination and send it to the ot
 
 ## Groot diagram:
 
+![Untitled](https://github.com/user-attachments/assets/c38517c0-102a-43a9-8fc9-a04175302c7f)
 
 ## Summary
 
