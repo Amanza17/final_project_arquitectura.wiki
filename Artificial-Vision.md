@@ -6,15 +6,15 @@ This computer vision system is built on **ROS 2** and aims to detect people and 
 
 We used drivers developed by @Heiko and @Amanza17.
 
-Heiko drivers mainly generate two rectified images ang fulfills camera info messages.
+Heiko drivers mainly generate two rectified images and fulfills camera info messages.
 
-Addapting that, @Amanza17 's drivers are capable of genereating a point cloud published in /point_cloud_color and generates a tf to help debugging in rviz. Here we link the repos form both drivers:
+Adapting that, @Amanza17 's drivers are capable of generating a point cloud published in /point_cloud_color and generates a TF to help debugging in rviz. Here we link the repositories form both drivers:
 
--Heiko www...
--Amanza17 www....
+-Heiko [www...](https://github.com/HeikoE/elp_stereo_camera.git)
+-Amanza17 [www....](https://github.com/Amanza17/elp_stereocam_3d_ros2)
 
 
-## 🧠 Person Detection (YOLO)
+## Person Detection (YOLO)
 
 We launch yolo in order to detect people in the image. Using one of the lenses we detect the person, and pass that info through a parser, which allows us to get the center of the person detected on the image.
 
@@ -31,31 +31,13 @@ Another node receives the 2D detections and queries the point cloud to extract t
 - Finds the 3D coordinate of the pixel detected by YOLO.
 - Publishes the estimated 3D position of the person to the topic:
 
-- `/detection3d`
+- `/detection_3d`
 
 ## 🌳 Integration with Behavior Tree
 
-A **Behavior Tree** node subscribes to `/detection3d` and enables conditional behaviors based on distance:
+A **Behavior Tree** node subscribes to `/detection_3d` and enables conditional behaviors based on distance:
 
-- If the distance to the person is **below a configured threshold**, the node returns `SUCCESS`.
+- If the distance to the person is **below 1 meter to the camera**, the node returns `SUCCESS`.
 - If the person is outside the desired range, it returns `FAILURE`.
 
-This allows modular integration of visual perception with the robot's decision-making system.
-
 -- more info about BT on bt page --
-
-
-## 📁 Node Structure
-
-```plaintext
-elp_stereo_driver/
-  └── stereo_camera_node           # Publishes images and point cloud
-
-yolo_detector/
-  └── yolo_node                    # Publishes 2D detections
-
-projection_node/
-  └── detection_2d_to_3d           # Publishes 3D detection
-
-bt_nodes/
-  └── proximity_check_node         # Behavior Tree node that acts based on distance
