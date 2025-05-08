@@ -5,7 +5,7 @@ Navigation server and client.
 
 ## Map used
 
-![map_lab](https://github.com/user-attachments/assets/97de5fae-c45b-4546-a598-81f9978111ed)
+![map_lab](https://github.com/user-attachments/assets/06ebc89a-92d4-4859-8c9e-66de2553eb92)
 
 ## Finite State Machine
 Currently, the node has three different states: Esperando, De Camino y De Vuelta.
