@@ -1,7 +1,10 @@
-# Communication between the pcs.
+# 🗣️ Communication between the computers.
 
 ## Specifications
-Both computers are on the same network
+Both computers have to be on the same network and should have the same ROS_DOMAIN_ID
+```bash
+export ROS_DOMAIN_ID=17
+```
 
 ## Topics
 
