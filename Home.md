@@ -41,6 +41,9 @@ Communication
 Currently, the robot can communicate with the user with voice but we have not achieve the voice recognition, the user only can select in terminal the destination.
 
 ## Multimedia according to the project
+- Behaviour of the main pc: [Click here!](https://youtu.be/WHoLtzbrBdE)
+- Video trying both parts: [Click here!](https://youtu.be/DCAXKv_venw)
+
 
 ---
 
